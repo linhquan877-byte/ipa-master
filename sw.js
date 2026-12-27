@@ -1,0 +1,13 @@
+const CACHE='ipa-master-v0230-online';
+const scope=self.registration.scope;
+const root=new URL('./',scope).href;
+const index=new URL('index.html',scope).href;
+const extras=['manifest.webmanifest','icon-192.png','icon-512.png'].map(p=>new URL(p,scope).href);
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const c=await caches.open(CACHE);const page=await fetch(index+'?build=0230',{cache:'no-store'});if(!page.ok)throw Error('Cannot cache index');const text=await page.clone().text();if(!text.includes('Online Edition V0.2.3'))throw Error('Wrong version');await c.put(index,page.clone());await c.put(root,page);await Promise.allSettled(extras.map(async url=>{const r=await fetch(url,{cache:'reload'});if(r.ok)await c.put(url,r);}));await self.skipWaiting();
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();for(const k of await caches.keys()){if(k.startsWith('ipa-master-')&&k!==CACHE)await caches.delete(k);}})()));
+self.addEventListener('message',e=>{if(e.data?.type==='IPA_OFFLINE_STATUS'&&e.ports[0])e.waitUntil((async()=>{const c=await caches.open(CACHE);e.ports[0].postMessage({version:'0230',ready:!!(await c.match(index))&&!!(await c.match(root))});})());});
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin)return;if(r.mode==='navigate'){e.respondWith((async()=>{const c=await caches.open(CACHE);const abort=new AbortController();const timer=setTimeout(()=>abort.abort(),1500);try{const fresh=await fetch(r,{signal:abort.signal,cache:'no-cache'});if(fresh.ok)return fresh;}catch{}finally{clearTimeout(timer);}return (await c.match(index))||Response.error();})());}else{e.respondWith((async()=>{const c=await caches.open(CACHE);return (await c.match(r))||fetch(r).catch(()=>Response.error());})());}});
+
+

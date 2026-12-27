@@ -1,0 +1,33 @@
+IPA Master V0.2.3 — Online Edition Verification Report
+======================================================
+
+1. Syntax & Static Asset Verification
+- `node --check` on both inline `<script>` blocks in `index.html`: PASSED
+- `node --check` on `sw.js`: PASSED
+- Service Worker cache `ipa-master-v0230-online`, `?build=0230`, `Online Edition V0.2.3`, navigate timeout `1500ms`, static fetch `.catch(() => Response.error())`: PASSED
+- `<meta name="referrer" content="no-referrer">` verified for direct online UK/VI `<audio>` streaming; YouTube embeds preserve `referrerpolicy="strict-origin-when-cross-origin"`: PASSED
+
+2. Automated End-to-End Verification (Playwright / Chrome Headless)
+- Online-First Direct Audio Engine:
+  - Offline audio download / import UI (`tech-fold`, `auto-cache-audio`, `showVoiceManager`, `Tải từ vựng`, `Nhập file audio`) cleanly removed from header and lessons: PASSED
+  - Compact `Âm thanh` pill drawer live EN-GB (`Giọng Anh–Anh online (UK)`) and VI (`Giọng Tiếng Việt online`) preview playback: PASSED
+  - Lesson word `"sheep"` direct online UK playback (`Giọng Anh–Anh online (UK)`): PASSED
+  - Lesson word `"book"` real native UK human recording (`Giọng thật UK (Wikimedia)`): PASSED
+  - Lesson practice sentence direct online UK playback: PASSED
+  - Translate Studio sentence direct online UK playback: PASSED
+- Unlocked Minimal Pair Listening Quiz (`Nghe phân biệt` / `Nghe chọn IPA`):
+  - Unlocked online without requiring downloaded offline clips or OS-installed `en-GB` voices: PASSED
+  - Played real UK Wikimedia audio (`pear` / `bear`), enabled choices after playback completion (`✓ Đã phát hết âm thanh. Hãy chọn đáp án.`), answered and scored cleanly: PASSED
+- Video AI Player Preservation:
+  - Opening/closing the new `Âm thanh` drawer updates `#audio-drawer-host` in place without recreating or interrupting active `<video>` playback: PASSED
+- Responsive Layout & Runtime Stability:
+  - Desktop 1280x800 (Home, Lesson, Listening Quiz) and Mobile 360x800 (Home, Home with open Audio Drawer, Chart, Translate, Practice, Progress): zero horizontal overflow (`scrollWidth <= innerWidth`) on every tested view
+  - Zero uncaught page errors, zero console errors, zero unexpected dialogs
+- Legacy Data & Self-Recording Compatibility:
+  - `localStorage` keys (`ipa-master-v01`, `ipa-master-voice-v017`, `ipa-master-dict-cache-v1`, `ipa-master-trans-cache-v1`) and IndexedDB `ipa-human-audio-v1` (`clips`, `recordings`) preserved intact for existing progress and user microphone recordings
+
+3. Visual Audit
+- Visually inspected rendered screenshots (`v023_desktop_home.png`, `v023_desktop_lesson.png`, `v023_desktop_quiz_listen.png`, `v023_mobile_home.png`):
+  - Confirmed clean top header (`🇬🇧 UK Online` | `X/44 âm` | `Âm thanh`) with significantly improved above-the-fold hierarchy on both Desktop and Mobile
+  - Confirmed clean lesson word & sentence sections with direct online UK cues
+  - Confirmed unlocked minimal pair listening quiz renders cleanly and responsively
