@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "LearnerProgress": {
+      "title": "Learner Progress",
+      "description": "Per-user IPA Master study progress, spaced-repetition skills, voice speed preference, and recent vocabulary list synced across devices.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Authenticated Firebase Auth UID matching the document ID (immutable).",
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Learner display name from Google profile.",
+          "maxLength": 100
+        },
+        "schemaVersion": {
+          "type": "integer",
+          "description": "Progress payload schema version (must be 1)."
+        },
+        "done": {
+          "type": "array",
+          "description": "Unique list of completed IPA sound IDs (0..43), max 44 items."
+        },
+        "days": {
+          "type": "array",
+          "description": "Unique list of active study dates (YYYY-MM-DD), max 400 items."
+        },
+        "attempts": {
+          "type": "integer",
+          "description": "Total quiz attempts (0..1000000)."
+        },
+        "correct": {
+          "type": "integer",
+          "description": "Total correct quiz answers (0..attempts)."
+        },
+        "skillsJson": {
+          "type": "string",
+          "description": "Serialized JSON map of per-sound spaced-repetition skill metrics.",
+          "maxLength": 32000
+        },
+        "voiceRate": {
+          "type": "number",
+          "description": "Preferred audio playback speed multiplier (0.5..1.5)."
+        },
+        "savedWords": {
+          "type": "array",
+          "description": "Recent looked-up English words for quick review, max 200 items."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the cloud progress record was first created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest sync."
+        }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "schemaVersion",
+        "done",
+        "days",
+        "attempts",
+        "correct",
+        "skillsJson",
+        "voiceRate",
+        "savedWords",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/learnerProgress/{ownerId}": {
+      "schema": "LearnerProgress",
+      "description": "Private per-learner IPA Master progress document keyed by Firebase Auth UID."
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "ipa-master",
+  "version": "0.2.4",
+  "private": true,
+  "description": "IPA Master V0.2.4 — Online & Cloud Sync Edition",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

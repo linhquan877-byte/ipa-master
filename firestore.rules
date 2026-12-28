@@ -1,0 +1,120 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// Collection learnerProgress (ID: {ownerId} == Firebase Auth UID) -> fields:
+//   ownerId: string (required, immutable, 1..128 chars, must equal ownerId path and request.auth.uid)
+//   displayName: string (required, <= 100 chars)
+//   schemaVersion: int (required, == 1)
+//   done: list (required, unique items, <= 44 items)
+//   days: list (required, unique items, <= 400 items)
+//   attempts: int (required, 0..1000000)
+//   correct: int (required, 0..attempts)
+//   skillsJson: string (required, <= 32000 chars)
+//   voiceRate: number (required, 0.5..1.5)
+//   savedWords: list (required, <= 200 items)
+//   createdAt: timestamp (required, immutable)
+//   updatedAt: timestamp (required)
+//
+// Access Matrix:
+// Collection learnerProgress/{ownerId}:
+//   get: owner only (request.auth.uid == ownerId)
+//   list: authenticated owner only (resource.data.ownerId == request.auth.uid)
+//   create: owner only (ownerId == request.auth.uid && request.resource.data.ownerId == ownerId && valid schema)
+//   update: owner only (valid schema && immutable ownerId and createdAt unchanged; mutable: displayName, schemaVersion, done, days, attempts, correct, skillsJson, voiceRate, savedWords, updatedAt)
+//   delete: owner only (request.auth.uid == ownerId)
+// All other paths: denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidLearnerProgress(data) {
+      return hasRequiredFields([
+          'ownerId',
+          'displayName',
+          'schemaVersion',
+          'done',
+          'days',
+          'attempts',
+          'correct',
+          'skillsJson',
+          'voiceRate',
+          'savedWords',
+          'createdAt',
+          'updatedAt'
+        ])
+        && hasOnlyAllowedFields([
+          'ownerId',
+          'displayName',
+          'schemaVersion',
+          'done',
+          'days',
+          'attempts',
+          'correct',
+          'skillsJson',
+          'voiceRate',
+          'savedWords',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string
+        && data.ownerId.size() >= 1
+        && data.ownerId.size() <= 128
+        && data.displayName is string
+        && data.displayName.size() <= 100
+        && data.schemaVersion is int
+        && data.schemaVersion == 1
+        && data.done is list
+        && data.done.size() <= 44
+        && data.done.toSet().size() == data.done.size()
+        && data.days is list
+        && data.days.size() <= 400
+        && data.days.toSet().size() == data.days.size()
+        && data.attempts is int
+        && data.attempts >= 0
+        && data.attempts <= 1000000
+        && data.correct is int
+        && data.correct >= 0
+        && data.correct <= data.attempts
+        && data.skillsJson is string
+        && data.skillsJson.size() <= 32000
+        && data.voiceRate is number
+        && data.voiceRate >= 0.5
+        && data.voiceRate <= 1.5
+        && data.savedWords is list
+        && data.savedWords.size() <= 200
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    match /learnerProgress/{ownerId} {
+      allow get: if isOwner(ownerId);
+      allow list: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+      allow create: if isOwner(ownerId)
+        && request.resource.data.ownerId == ownerId
+        && isValidLearnerProgress(request.resource.data);
+      allow update: if isOwner(ownerId)
+        && isValidLearnerProgress(request.resource.data)
+        && areImmutableFieldsUnchanged(['ownerId', 'createdAt']);
+      allow delete: if isOwner(ownerId);
+    }
+  }
+}
