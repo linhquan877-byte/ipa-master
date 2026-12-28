@@ -1,8 +1,8 @@
 {
   "name": "ipa-master",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "private": true,
-  "description": "IPA Master V0.2.5 — Pro Translation, Video AI & Sentence Dictation Edition",
+  "description": "IPA Master V0.2.6 — Clean UI, Dictation, Neural Translation & Video AI Edition",
   "scripts": {
     "start": "node server.js"
   },

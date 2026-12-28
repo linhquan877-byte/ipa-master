@@ -1,40 +1,27 @@
-IPA MASTER V0.2.5 — BÁO CÁO KIỂM THỬ TỰ ĐỘNG (TEST REPORT)
-==========================================================
+IPA MASTER V0.2.6 — BÁO CÁO KIỂM THỬ TOÀN DIỆN (FULL TEST REPORT)
+=================================================================
 
-1. KIỂM TRA CÚ PHÁP (NODE --CHECK)
-- dictation-bank.js : PASS (180 câu, 180 ID duy nhất, 6 chủ đề × 30 câu, A1:60 / A2:60 / B1:30 / B2:30)
-- index.html        : PASS (2 inline scripts hợp lệ)
-- cloud-sync.js     : PASS (ESM syntax hợp lệ, tương thích schema đồng bộ hiện có)
-- server.js         : PASS (đã thêm /dictation-bank.js vào allowlist & no-cache)
-- sw.js             : PASS (ipa-master-v0250-online, ?build=0250)
+1. KIỂM TRA CÚ PHÁP & RÀ SOÁT NHÃN THỪA
+- node --check (dictation-bank.js, server.js, sw.js, cloud-sync.js, 2 inline scripts index.html): PASS
+- Quét chuỗi thừa ("Phát trực tiếp", "UK Online", "Anh–Anh (UK)", "Đang phát trực tiếp", "Đã phát xong", "dự phòng", miễn trừ dài dòng): 0 kết quả — PASS
 
-2. KIỂM THỬ E2E TRÌNH DUYỆT (PLAYWRIGHT CHROMIUM)
-- Tiêu đề trang     : "IPA Master — Online Edition V0.2.5" — PASS
-- Lỗi runtime/console: 0 pageerror, 0 console error — PASS
-- Luyện Nghe – Chép & Phản xạ câu:
-  * Mở từ banner Luyện tập, chuyển đổi Nghe–Chép / Phản xạ dịch : PASS
-  * Bấm chip Ngân hàng từ (Word Bank) ghép nhanh vào ô nhập     : PASS
-  * Gợi ý từng bước (khung từ chuẩn độ dài → mở thêm 1 từ)      : PASS
-  * Chấm LCS từng từ (Khớp 89% 8/9 từ, màu xanh/đỏ/vàng)        : PASS
-  * Chuẩn hóa viết tắt & chấm 100% (Chính xác tuyệt đối)        : PASS
-  * Tra IPA & nghe UK từng từ ngay trong màn hình kết quả       : PASS
-- Studio Dịch Từ & Câu nâng cấp:
-  * Tra từ đa nghĩa "watch": Nghĩa thông dụng nhất ("đồng hồ · sự canh gác · theo dõi · xem") + Danh từ/Động từ Wiktionary sạch + IPA UK /wɒt͡ʃ/ : PASS
-  * Dịch câu "What are you up to today?" → "Hôm nay bạn định làm gì?" + Cách diễn đạt tự nhiên khác ("Bạn định làm gì hôm nay?") + nút "Luyện nghe-chép" : PASS
-  * Cầu nối Dịch câu → Luyện Nghe–Chép                          : PASS
-- Video AI Studio Pro:
-  * 4 mô hình Whisper (mặc định onnx-community/whisper-small.en): PASS
-  * Nạp phụ đề .srt & tự động dịch cụm ngữ cảnh 3 câu tự nhiên  : PASS
-  * Sửa trực tiếp câu thoại (✎ Sửa) & tự dịch lại câu tiếng Việt: PASS
-  * Tra từ theo ngữ cảnh câu thoại ("grab" → NGỮ CẢNH TRONG CÂU NÀY) : PASS
-  * Cầu nối Video AI → Luyện Nghe–Chép                          : PASS
+2. KIỂM THỬ E2E TOÀN BỘ TÍNH NĂNG (PLAYWRIGHT CHROMIUM)
+- Lỗi runtime / console error: 0 — PASS
+- Trang chủ, Header & 2 ngăn kéo (Âm thanh + Tài khoản Google): PASS (không còn pill UK Online, 0px tràn ngang)
+- Lộ trình học & Chuyên đề (Nhập môn IPA + 8 chuyên đề): PASS
+- Bảng IPA (44 âm, lọc nhóm âm, tìm kiếm "ship", Bảng cấu âm Matrix): PASS
+- Bài học âm /iː/ (khẩu hình SVG, nghe từ không hiện trạng thái rườm rà, đánh dấu hoàn thành): PASS
+- Nghe phân biệt (Minimal Pairs) & Nghe chọn IPA:
+  * Không còn dòng "Phát trực tiếp giọng Anh–Anh (UK) online" — PASS
+  * Bấm Nghe âm thanh KHÔNG lộ từ đáp án dưới bất kỳ hình thức nào — PASS
+  * Tự mở khóa đáp án sau khi nghe xong & cho phép bấm "Nghe lại" sau khi chọn — PASS
+- 10 bài luyện kiến thức IPA còn lại (diagnostic, ipa, reverse, odd, same, fill, initial, final, stress, mixed): 10/10 PASS
+- Luyện Nghe – Chép & Phản xạ câu Việt → Anh (2 chế độ, Word Bank, gợi ý từng bước, chấm 100%, không spam trạng thái âm thanh): PASS
+- Studio Dịch Từ & Câu (tra từ "watch" gọn sạch, dịch câu EN→VI & VI→EN, từ ngẫu nhiên): PASS
+- Video AI Studio (4 mô hình Whisper, nạp .srt, dịch cụm ngữ cảnh, sửa câu thoại trực tiếp, tra từ ngữ cảnh): PASS
+- Tiến độ (44 hàng năng lực theo âm, thống kê số câu nghe–chép đã đạt, thẻ đồng bộ Google & sao lưu JSON): PASS
 
-3. KIỂM TRA BỐ CỤC DESKTOP (1280×800) & DI ĐỘNG (360×800)
-- Desktop tràn ngang : 0 px — PASS
-- Mobile 360×800 tràn ngang:
-  * Trang chủ        : 0 px — PASS
-  * Luyện tập        : 0 px — PASS
-  * Luyện Nghe–Chép  : 0 px — PASS
-  * Dịch Từ & Câu    : 0 px — PASS
-  * Video AI Studio  : 0 px — PASS
-- Đã kiểm tra trực quan 4 ảnh chụp màn hình (Desktop Dictation, Desktop Translate, Desktop Video AI, Mobile Dictation).
+3. KIỂM THỬ DI ĐỘNG 360×800 TRÊN TOÀN BỘ 9 MÀN HÌNH
+- Trang chủ: 0 px | Bảng IPA: 0 px | Bài học: 0 px | Luyện tập: 0 px | Nghe phân biệt: 0 px
+- Luyện Nghe–Chép: 0 px | Dịch Từ & Câu: 0 px | Video AI: 0 px | Tiến độ: 0 px
+- Đã kiểm tra trực quan 4 ảnh chụp màn hình (Desktop Lesson, Desktop Listening Quiz, Desktop Translate, Mobile Listening Quiz).
