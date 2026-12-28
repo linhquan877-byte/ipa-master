@@ -1,27 +1,14 @@
-IPA MASTER V0.2.6 — BÁO CÁO KIỂM THỬ TOÀN DIỆN (FULL TEST REPORT)
-=================================================================
+IPA MASTER V0.2.7 — BÁO CÁO KIỂM THỬ (TEST REPORT)
+==================================================
 
-1. KIỂM TRA CÚ PHÁP & RÀ SOÁT NHÃN THỪA
-- node --check (dictation-bank.js, server.js, sw.js, cloud-sync.js, 2 inline scripts index.html): PASS
-- Quét chuỗi thừa ("Phát trực tiếp", "UK Online", "Anh–Anh (UK)", "Đang phát trực tiếp", "Đã phát xong", "dự phòng", miễn trừ dài dòng): 0 kết quả — PASS
+1. KIỂM TRA CÚ PHÁP
+- node --check (sw.js, 2 inline scripts index.html): PASS
 
-2. KIỂM THỬ E2E TOÀN BỘ TÍNH NĂNG (PLAYWRIGHT CHROMIUM)
-- Lỗi runtime / console error: 0 — PASS
-- Trang chủ, Header & 2 ngăn kéo (Âm thanh + Tài khoản Google): PASS (không còn pill UK Online, 0px tràn ngang)
-- Lộ trình học & Chuyên đề (Nhập môn IPA + 8 chuyên đề): PASS
-- Bảng IPA (44 âm, lọc nhóm âm, tìm kiếm "ship", Bảng cấu âm Matrix): PASS
-- Bài học âm /iː/ (khẩu hình SVG, nghe từ không hiện trạng thái rườm rà, đánh dấu hoàn thành): PASS
-- Nghe phân biệt (Minimal Pairs) & Nghe chọn IPA:
-  * Không còn dòng "Phát trực tiếp giọng Anh–Anh (UK) online" — PASS
-  * Bấm Nghe âm thanh KHÔNG lộ từ đáp án dưới bất kỳ hình thức nào — PASS
-  * Tự mở khóa đáp án sau khi nghe xong & cho phép bấm "Nghe lại" sau khi chọn — PASS
-- 10 bài luyện kiến thức IPA còn lại (diagnostic, ipa, reverse, odd, same, fill, initial, final, stress, mixed): 10/10 PASS
-- Luyện Nghe – Chép & Phản xạ câu Việt → Anh (2 chế độ, Word Bank, gợi ý từng bước, chấm 100%, không spam trạng thái âm thanh): PASS
-- Studio Dịch Từ & Câu (tra từ "watch" gọn sạch, dịch câu EN→VI & VI→EN, từ ngẫu nhiên): PASS
-- Video AI Studio (4 mô hình Whisper, nạp .srt, dịch cụm ngữ cảnh, sửa câu thoại trực tiếp, tra từ ngữ cảnh): PASS
-- Tiến độ (44 hàng năng lực theo âm, thống kê số câu nghe–chép đã đạt, thẻ đồng bộ Google & sao lưu JSON): PASS
-
-3. KIỂM THỬ DI ĐỘNG 360×800 TRÊN TOÀN BỘ 9 MÀN HÌNH
-- Trang chủ: 0 px | Bảng IPA: 0 px | Bài học: 0 px | Luyện tập: 0 px | Nghe phân biệt: 0 px
-- Luyện Nghe–Chép: 0 px | Dịch Từ & Câu: 0 px | Video AI: 0 px | Tiến độ: 0 px
-- Đã kiểm tra trực quan 4 ảnh chụp màn hình (Desktop Lesson, Desktop Listening Quiz, Desktop Translate, Mobile Listening Quiz).
+2. KIỂM THỬ E2E PLAYWRIGHT CHROMIUM (0 LỖI RUNTIME / CONSOLE)
+- Lối vào bài tập Nghe–Chép ngay trên Trang chủ (Luyện ngay + Tự dịch): PASS
+- Ngân hàng từ thông minh (bấm thêm từ, bấm lại gỡ bỏ không trùng, nút ↶ Hoàn tác): PASS
+- Tự đồng bộ chip Word Bank khi gõ trực tiếp trong ô nhập: PASS
+- Lưu tùy chọn bật/tắt Gợi ý từ vào localStorage (ipa-master-dt-bank): PASS
+- Chuẩn hóa chữ số ("7" ↔ "seven") & viết tắt chấm 100%: PASS
+- Phím Enter chấm bài → tự focus nút "Câu tiếp theo →" → nhấn Enter chuyển sang câu ngẫu nhiên mới: PASS
+- Di động 360×800 tràn ngang: Trang chủ 0 px | Nghe–Chép 0 px — PASS

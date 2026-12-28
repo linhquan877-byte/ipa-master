@@ -1,24 +1,17 @@
-IPA Master V0.2.6 — Clean & Polished Edition
-============================================
+IPA Master V0.2.7 — Dictation Polish & Clean Edition
+====================================================
 
 ĐƯỜNG DẪN TRỰC TIẾP
 - Tên miền đẹp:  https://ipa-master-vn.cloud.run/
 - GitHub Pages:  https://linhquan877-byte.github.io/ipa-master/
 - GitHub Repo:   https://github.com/linhquan877-byte/ipa-master
 
-CẬP NHẬT MỚI Ở V0.2.6 (VÁ LỖI LỘ ĐÁP ÁN & TINH GỌN TOÀN BỘ GIAO DIỆN)
-1. Vá lỗi lộ đáp án phần Nghe phân biệt (Minimal Pairs & Nghe chọn IPA):
-   - Xóa hoàn toàn dòng "Đang phát trực tiếp “từ”…" vốn làm lộ đáp án khi người học bấm Nghe âm thanh.
-   - Trạng thái nghe hiển thị tối giản: "Bấm “Nghe âm thanh” để mở khóa đáp án." -> "Đang phát âm thanh…" -> "✓ Đã nghe xong. Hãy chọn đáp án."
-   - Giữ nút "Nghe lại" luôn bật sau khi chọn đáp án để người học nghe đối chiếu lại ngay.
-
-2. Loại bỏ toàn bộ nhãn & thông báo rườm rà trên toàn web:
-   - Bỏ hoàn toàn các dòng lặp "Phát trực tiếp giọng Anh–Anh (UK) online", "Đang phát trực tiếp · ...", "Đã phát xong · ...", "Đang đọc (dự phòng) · ..." trên mọi trang.
-   - Bỏ nhãn "🇬🇧 UK Online" dư thừa trên thanh tiêu đề để giao diện thoáng gọn.
-   - Gỡ các nhãn nguồn kỹ thuật ("Từ điển tổng hợp hiện đại", "Đã lưu cache", "Dịch tự nhiên theo ngữ cảnh") trên thẻ kết quả Dịch.
-   - Gỡ các đoạn ghi chú/miễn trừ dài dòng ở Bảng IPA, Bài học, Lộ trình, Tiến độ và bỏ khối trùng lặp ở cuối trang Luyện tập.
-   - Bổ sung thống kê số câu nghe–chép đã đạt trong trang Tiến độ.
-
-3. Dọn sạch mã thừa & bảo toàn dữ liệu:
-   - Xóa các hàm cũ không còn gọi (playSource, audioUI) và nâng Service Worker lên ipa-master-v0260-online (?build=0260).
-   - Giữ nguyên 100% dữ liệu người dùng cũ (localStorage, IndexedDB, đồng bộ tài khoản Google).
+CẬP NHẬT MỚI Ở V0.2.7
+1. Đưa bài tập Nghe – Chép & Phản xạ câu Việt → Anh ra ngay Trang chủ:
+   - Đặt ngay tại mục "Luyện nghe & phản xạ" trên Trang chủ (bên cạnh Nghe phân biệt Minimal pairs) với 2 nút mở nhanh: "Luyện ngay" (Nghe–Chép) và "Tự dịch" (Phản xạ dịch).
+2. Nâng cấp sâu bài tập Nghe – Chép & Phản xạ câu:
+   - Ngân hàng từ thông minh (Word Bank): bấm để thêm từ, bấm lại để gỡ bỏ không bị trùng, tự đồng bộ làm mờ chip khi người học gõ trực tiếp vào ô nhập, bổ sung nút "↶ Hoàn tác" và tự lưu tùy chọn bật/tắt gợi ý từ.
+   - Chấm điểm linh hoạt hơn: nhận diện tương đương chữ số (7 = seven, 15 = fifteen, 24 = twenty-four...) và mở rộng chuẩn hóa viết tắt (where's, who's, how's, here's, gonna, wanna, ok...).
+   - Thao tác bàn phím liền mạch: Enter chấm bài -> tự chọn nút "Câu tiếp theo →" để nhấn Enter lần nữa sang câu ngẫu nhiên mới; phím tắt Alt+P nghe lại câu ngay khi đang gõ.
+   - Tự phát lại câu khi chuyển từ Phản xạ dịch sang Nghe–Chép hoặc bấm "Gõ lại câu này".
+3. Giữ trọn bộ tinh gọn từ V0.2.6 (không lộ đáp án Nghe phân biệt, không còn dòng trạng thái thừa) & nâng Service Worker lên ipa-master-v0270-online (?build=0270).
