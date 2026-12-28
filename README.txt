@@ -1,17 +1,21 @@
-IPA Master V0.2.7 — Dictation Polish & Clean Edition
-====================================================
+IPA Master V0.2.8 — 697 Everyday Words & Sentences + No-Repeat Bag
+==================================================================
 
 ĐƯỜNG DẪN TRỰC TIẾP
 - Tên miền đẹp:  https://ipa-master-vn.cloud.run/
 - GitHub Pages:  https://linhquan877-byte.github.io/ipa-master/
 - GitHub Repo:   https://github.com/linhquan877-byte/ipa-master
 
-CẬP NHẬT MỚI Ở V0.2.7
-1. Đưa bài tập Nghe – Chép & Phản xạ câu Việt → Anh ra ngay Trang chủ:
-   - Đặt ngay tại mục "Luyện nghe & phản xạ" trên Trang chủ (bên cạnh Nghe phân biệt Minimal pairs) với 2 nút mở nhanh: "Luyện ngay" (Nghe–Chép) và "Tự dịch" (Phản xạ dịch).
-2. Nâng cấp sâu bài tập Nghe – Chép & Phản xạ câu:
-   - Ngân hàng từ thông minh (Word Bank): bấm để thêm từ, bấm lại để gỡ bỏ không bị trùng, tự đồng bộ làm mờ chip khi người học gõ trực tiếp vào ô nhập, bổ sung nút "↶ Hoàn tác" và tự lưu tùy chọn bật/tắt gợi ý từ.
-   - Chấm điểm linh hoạt hơn: nhận diện tương đương chữ số (7 = seven, 15 = fifteen, 24 = twenty-four...) và mở rộng chuẩn hóa viết tắt (where's, who's, how's, here's, gonna, wanna, ok...).
-   - Thao tác bàn phím liền mạch: Enter chấm bài -> tự chọn nút "Câu tiếp theo →" để nhấn Enter lần nữa sang câu ngẫu nhiên mới; phím tắt Alt+P nghe lại câu ngay khi đang gõ.
-   - Tự phát lại câu khi chuyển từ Phản xạ dịch sang Nghe–Chép hoặc bấm "Gõ lại câu này".
-3. Giữ trọn bộ tinh gọn từ V0.2.6 (không lộ đáp án Nghe phân biệt, không còn dòng trạng thái thừa) & nâng Service Worker lên ipa-master-v0270-online (?build=0270).
+CẬP NHẬT MỚI Ở V0.2.8
+1. Mở rộng kho luyện Nghe – Chép & Phản xạ từ 180 lên 697 mẫu thông dụng hằng ngày (0 trùng lặp):
+   - Chủ đề mới "Từ & Cụm từ hằng ngày" (160 mẫu A1–B2: wake up, brush my teeth, running late, take a break, pay by card, keep in touch...).
+   - Mở rộng 6 chủ đề câu giao tiếp: Hằng ngày (120), Câu phản xạ nhanh (100), Công việc & Học tập (80), Giao tiếp & Ý kiến (80), Ăn uống & Mua sắm (79), Du lịch & Đường phố (78).
+   - Bảo toàn 100% 180 ID cũ để giữ nguyên dữ liệu học trước đây; nâng hạn mức lưu & đồng bộ đám mây câu đã đạt lên 800 mẫu.
+2. Thuật toán chọn ngẫu nhiên không lặp bền vững (Persistent No-Repeat Bag):
+   - Áp dụng cho cả bài tập Nghe – Chép (ipa-master-dt-seen) và nút "Từ ngẫu nhiên" ở tab Dịch (ipa-master-randword-seen).
+   - Gỡ bỏ cơ chế chèn lặp 35% câu sai gây cảm giác lặp đi lặp lại; chỉ xoay vòng khi đã đi hết 100% bộ lọc hiện tại và giữ vùng đệm 15 mẫu gần nhất không lặp sát vòng.
+   - Lưu lịch sử đã gặp qua localStorage nên tải lại trang vẫn tiếp tục đi tiếp các mẫu mới chưa gặp.
+3. Tinh chỉnh UI & trải nghiệm:
+   - Hiện số lượng mẫu ngay trên từng chủ đề lọc và hiển thị trực tiếp "Còn X/Y mới" trên thẻ câu hỏi.
+   - Đổi nhãn thông minh sang "TỪ / CỤM TỪ TIẾNG VIỆT" cho chủ đề Từ & Cụm từ hằng ngày và tự ẩn Word Bank với từ đơn 1 chữ để tránh lộ đáp án.
+   - Nâng Service Worker lên ipa-master-v0280-online (?build=0280).

@@ -1,14 +1,17 @@
-IPA MASTER V0.2.7 — BÁO CÁO KIỂM THỬ (TEST REPORT)
+IPA MASTER V0.2.8 — BÁO CÁO KIỂM THỬ (TEST REPORT)
 ==================================================
 
-1. KIỂM TRA CÚ PHÁP
-- node --check (sw.js, 2 inline scripts index.html): PASS
+1. KIỂM TRA CÚ PHÁP & DỮ LIỆU KHO MẪU
+- node --check (dictation-bank.js, sw.js, cloud-sync.js, 2 inline scripts index.html): PASS
+- Tổng số mẫu trong dictation-bank.js: 697 mẫu (697 ID duy nhất, 697 câu/cụm tiếng Anh duy nhất, 0 trùng lặp)
+- Phân bổ chủ đề: Từ & Cụm từ hằng ngày 160 | Hằng ngày 120 | Phản xạ nhanh 100 | Công việc 80 | Giao tiếp 80 | Ăn uống 79 | Du lịch 78
+- Phân bổ trình độ: A1 (212) | A2 (215) | B1 (140) | B2 (130)
 
-2. KIỂM THỬ E2E PLAYWRIGHT CHROMIUM (0 LỖI RUNTIME / CONSOLE)
-- Lối vào bài tập Nghe–Chép ngay trên Trang chủ (Luyện ngay + Tự dịch): PASS
-- Ngân hàng từ thông minh (bấm thêm từ, bấm lại gỡ bỏ không trùng, nút ↶ Hoàn tác): PASS
-- Tự đồng bộ chip Word Bank khi gõ trực tiếp trong ô nhập: PASS
-- Lưu tùy chọn bật/tắt Gợi ý từ vào localStorage (ipa-master-dt-bank): PASS
-- Chuẩn hóa chữ số ("7" ↔ "seven") & viết tắt chấm 100%: PASS
-- Phím Enter chấm bài → tự focus nút "Câu tiếp theo →" → nhấn Enter chuyển sang câu ngẫu nhiên mới: PASS
-- Di động 360×800 tràn ngang: Trang chủ 0 px | Nghe–Chép 0 px — PASS
+2. KIỂM THỬ E2E & STRESS TEST KHÔNG LẶP PLAYWRIGHT CHROMIUM (0 LỖI RUNTIME / CONSOLE)
+- Stress test 81 lượt bấm đổi câu liên tiếp (Tất cả 697 mẫu): 0 trùng lặp, bộ đếm "Còn 616/697 mới" chính xác — PASS
+- Bền vững qua tải lại trang (reload + 21 lượt bấm tiếp, tổng 102 mẫu): 0 trùng lặp với 81 mẫu trước reload — PASS
+- Đi hết vòng bộ lọc "Từ & Cụm từ hằng ngày" + A1 (50/50 mẫu): 0 trùng lặp, hiển thị "Hết vòng · 50 mẫu" — PASS
+- Tự xoay vòng + vùng đệm 15 mẫu sát biên (15 lượt ngay sau khi hết 50/50): 0 trùng lặp & 0 giao nhau với 15 mẫu cuối vòng 1 — PASS
+- Chấm điểm cụm từ thông dụng ("watch a movie" → 100%, "Đã đạt: 1 mẫu") & ẩn Word Bank với từ đơn 1 chữ (v047): PASS
+- Nút "Từ ngẫu nhiên" ở tab Dịch (25 lượt liên tiếp): 0 trùng lặp — PASS
+- Di động 360×800 tràn ngang: Trang chủ 0 px | Nghe–Chép 0 px | Từ & Cụm từ 0 px | Bảng IPA 0 px | Dịch 0 px | Luyện tập 0 px | Tiến độ 0 px — PASS

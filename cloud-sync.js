@@ -236,8 +236,8 @@ function mergeSnapshots(localData, cloudData) {
   const missedSet = new Set([...(Array.isArray(ld.missed) ? ld.missed : []), ...(Array.isArray(cd.missed) ? cd.missed : [])]);
   for (const id of masteredSet) missedSet.delete(id);
   const dictation = {
-    missed: [...missedSet].slice(0, 200),
-    mastered: [...masteredSet].slice(0, 300),
+    missed: [...missedSet].slice(0, 300),
+    mastered: [...masteredSet].slice(0, 800),
     solved: Math.max(clampInt(ld.solved), clampInt(cd.solved))
   };
 

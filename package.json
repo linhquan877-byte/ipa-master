@@ -1,8 +1,8 @@
 {
   "name": "ipa-master",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "private": true,
-  "description": "IPA Master V0.2.7 — Dictation Polish, Clean UI, Neural Translation & Video AI Edition",
+  "description": "IPA Master V0.2.8 — 697 Everyday Words & Sentences, No-Repeat Bag, Neural Translation & Video AI",
   "scripts": {
     "start": "node server.js"
   },
