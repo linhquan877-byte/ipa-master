@@ -1,8 +1,8 @@
 {
   "name": "ipa-master",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "private": true,
-  "description": "IPA Master V0.2.4 — Online & Cloud Sync Edition",
+  "description": "IPA Master V0.2.5 — Pro Translation, Video AI & Sentence Dictation Edition",
   "scripts": {
     "start": "node server.js"
   },

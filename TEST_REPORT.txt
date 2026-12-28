@@ -1,18 +1,40 @@
-IPA Master V0.2.4 — Online & Cloud Sync Verification Report
-===========================================================
+IPA MASTER V0.2.5 — BÁO CÁO KIỂM THỬ TỰ ĐỘNG (TEST REPORT)
+==========================================================
 
-1. Cloud Infrastructure & Security Verification
-- Google Cloud Starter Tier project: `elated-calling-p4flp` (`asia-southeast1`)
-- Named Firestore Enterprise database: `ipa-master-db` (`freeTierLimited: true`, `realtimeUpdatesMode: ENABLED`)
-- Independent Firestore Security Rules audit (`firestore.rules` vs `firebase-blueprint.json` & `cloud-sync.js`): SCORE 5/5 (Secure, 0 findings)
-- Firestore rules released to `cloud.firestore/ipa-master-db` (`rulesetName: projects/elated-calling-p4flp/rulesets/611c6915-8c84-47fa-a1d8-1302b570c7f7`): PASSED
-- Google Sign-In enabled & authorized domains verified (`ipa-master-rhtch7ur2a-as.a.run.app`, `ipa-master-1061107100733.asia-southeast1.run.app`, `linhquan877-byte.github.io`, `localhost`): PASSED
-- Cloud Run service `ipa-master` (`asia-southeast1`, `nodejs22`, `--no-build`, `--max=1`, `--no-cpu-boost`) Ready=True: PASSED
+1. KIỂM TRA CÚ PHÁP (NODE --CHECK)
+- dictation-bank.js : PASS (180 câu, 180 ID duy nhất, 6 chủ đề × 30 câu, A1:60 / A2:60 / B1:30 / B2:30)
+- index.html        : PASS (2 inline scripts hợp lệ)
+- cloud-sync.js     : PASS (ESM syntax hợp lệ, tương thích schema đồng bộ hiện có)
+- server.js         : PASS (đã thêm /dictation-bank.js vào allowlist & no-cache)
+- sw.js             : PASS (ipa-master-v0250-online, ?build=0250)
 
-2. Syntax & Live Runtime Verification
-- `node --check` on `server.js`, `sw.js`, `cloud-sync.js` (ESM), and both inline `<script>` blocks in `index.html`: PASSED
-- Playwright live verification against `https://ipa-master-rhtch7ur2a-as.a.run.app/`:
-  - Page title `IPA Master — Online Edition V0.2.4` and `cloud-sync.js` initialization: PASSED
-  - Header Account pill & inline Account Drawer (`Đăng nhập với Google`) + Progress tab Cloud Sync & JSON backup card: PASSED
-  - Desktop 1280x800 (Home, Account Drawer, Progress) & Mobile 360x800 (Home, Account Drawer): 0px horizontal overflow, 0 uncaught page errors
-- Visual audit of `v024_desktop_home_account.png`, `v024_desktop_progress.png`, `v024_mobile_home.png`: PASSED
+2. KIỂM THỬ E2E TRÌNH DUYỆT (PLAYWRIGHT CHROMIUM)
+- Tiêu đề trang     : "IPA Master — Online Edition V0.2.5" — PASS
+- Lỗi runtime/console: 0 pageerror, 0 console error — PASS
+- Luyện Nghe – Chép & Phản xạ câu:
+  * Mở từ banner Luyện tập, chuyển đổi Nghe–Chép / Phản xạ dịch : PASS
+  * Bấm chip Ngân hàng từ (Word Bank) ghép nhanh vào ô nhập     : PASS
+  * Gợi ý từng bước (khung từ chuẩn độ dài → mở thêm 1 từ)      : PASS
+  * Chấm LCS từng từ (Khớp 89% 8/9 từ, màu xanh/đỏ/vàng)        : PASS
+  * Chuẩn hóa viết tắt & chấm 100% (Chính xác tuyệt đối)        : PASS
+  * Tra IPA & nghe UK từng từ ngay trong màn hình kết quả       : PASS
+- Studio Dịch Từ & Câu nâng cấp:
+  * Tra từ đa nghĩa "watch": Nghĩa thông dụng nhất ("đồng hồ · sự canh gác · theo dõi · xem") + Danh từ/Động từ Wiktionary sạch + IPA UK /wɒt͡ʃ/ : PASS
+  * Dịch câu "What are you up to today?" → "Hôm nay bạn định làm gì?" + Cách diễn đạt tự nhiên khác ("Bạn định làm gì hôm nay?") + nút "Luyện nghe-chép" : PASS
+  * Cầu nối Dịch câu → Luyện Nghe–Chép                          : PASS
+- Video AI Studio Pro:
+  * 4 mô hình Whisper (mặc định onnx-community/whisper-small.en): PASS
+  * Nạp phụ đề .srt & tự động dịch cụm ngữ cảnh 3 câu tự nhiên  : PASS
+  * Sửa trực tiếp câu thoại (✎ Sửa) & tự dịch lại câu tiếng Việt: PASS
+  * Tra từ theo ngữ cảnh câu thoại ("grab" → NGỮ CẢNH TRONG CÂU NÀY) : PASS
+  * Cầu nối Video AI → Luyện Nghe–Chép                          : PASS
+
+3. KIỂM TRA BỐ CỤC DESKTOP (1280×800) & DI ĐỘNG (360×800)
+- Desktop tràn ngang : 0 px — PASS
+- Mobile 360×800 tràn ngang:
+  * Trang chủ        : 0 px — PASS
+  * Luyện tập        : 0 px — PASS
+  * Luyện Nghe–Chép  : 0 px — PASS
+  * Dịch Từ & Câu    : 0 px — PASS
+  * Video AI Studio  : 0 px — PASS
+- Đã kiểm tra trực quan 4 ảnh chụp màn hình (Desktop Dictation, Desktop Translate, Desktop Video AI, Mobile Dictation).

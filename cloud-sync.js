@@ -105,7 +105,8 @@ function sanitizePayload(raw, uid, displayName) {
     skills: raw.skills && typeof raw.skills === 'object' ? raw.skills : {},
     checks: raw.checks && typeof raw.checks === 'object' ? raw.checks : {},
     topics: raw.topics && typeof raw.topics === 'object' ? raw.topics : {},
-    reviews: raw.reviews && typeof raw.reviews === 'object' ? raw.reviews : {}
+    reviews: raw.reviews && typeof raw.reviews === 'object' ? raw.reviews : {},
+    dictation: raw.dictation && typeof raw.dictation === 'object' ? raw.dictation : { missed: [], mastered: [], solved: 0 }
   };
   let skillsJson = JSON.stringify(detailObj);
   if (skillsJson.length > 32000) {
@@ -113,11 +114,12 @@ function sanitizePayload(raw, uid, displayName) {
       skills: detailObj.skills,
       checks: detailObj.checks,
       topics: detailObj.topics,
-      reviews: {}
+      reviews: {},
+      dictation: detailObj.dictation
     });
   }
   if (skillsJson.length > 32000) {
-    skillsJson = JSON.stringify({ skills: {}, checks: detailObj.checks, topics: detailObj.topics, reviews: {} });
+    skillsJson = JSON.stringify({ skills: {}, checks: detailObj.checks, topics: detailObj.topics, reviews: {}, dictation: detailObj.dictation });
   }
   const rawRate = Number(raw.voiceRate);
   const voiceRate = Number.isFinite(rawRate) ? Math.round(Math.max(0.5, Math.min(1.5, rawRate)) * 100) / 100 : 0.95;
@@ -142,7 +144,7 @@ function sanitizePayload(raw, uid, displayName) {
 }
 
 function parseCloudDoc(data) {
-  let details = { skills: {}, checks: {}, topics: {}, reviews: {} };
+  let details = { skills: {}, checks: {}, topics: {}, reviews: {}, dictation: { missed: [], mastered: [], solved: 0 } };
   try {
     const parsed = JSON.parse(typeof data.skillsJson === 'string' ? data.skillsJson : '{}');
     if (parsed && typeof parsed === 'object') {
@@ -150,7 +152,8 @@ function parseCloudDoc(data) {
         skills: parsed.skills && typeof parsed.skills === 'object' ? parsed.skills : {},
         checks: parsed.checks && typeof parsed.checks === 'object' ? parsed.checks : {},
         topics: parsed.topics && typeof parsed.topics === 'object' ? parsed.topics : {},
-        reviews: parsed.reviews && typeof parsed.reviews === 'object' ? parsed.reviews : {}
+        reviews: parsed.reviews && typeof parsed.reviews === 'object' ? parsed.reviews : {},
+        dictation: parsed.dictation && typeof parsed.dictation === 'object' ? parsed.dictation : { missed: [], mastered: [], solved: 0 }
       };
     }
   } catch {
@@ -165,6 +168,7 @@ function parseCloudDoc(data) {
     checks: details.checks,
     topics: details.topics,
     reviews: details.reviews,
+    dictation: details.dictation,
     voiceRate: Number.isFinite(Number(data.voiceRate)) ? Number(data.voiceRate) : 0.95,
     savedWords: Array.isArray(data.savedWords) ? data.savedWords : []
   };
@@ -226,6 +230,17 @@ function mergeSnapshots(localData, cloudData) {
     if (v) reviews[i] = v;
   }
 
+  const ld = localData.dictation || {};
+  const cd = cloudData.dictation || {};
+  const masteredSet = new Set([...(Array.isArray(ld.mastered) ? ld.mastered : []), ...(Array.isArray(cd.mastered) ? cd.mastered : [])]);
+  const missedSet = new Set([...(Array.isArray(ld.missed) ? ld.missed : []), ...(Array.isArray(cd.missed) ? cd.missed : [])]);
+  for (const id of masteredSet) missedSet.delete(id);
+  const dictation = {
+    missed: [...missedSet].slice(0, 200),
+    mastered: [...masteredSet].slice(0, 300),
+    solved: Math.max(clampInt(ld.solved), clampInt(cd.solved))
+  };
+
   const savedWords = [...new Set([...(localData.savedWords || []), ...(cloudData.savedWords || [])])].slice(0, 200);
 
   return {
@@ -237,6 +252,7 @@ function mergeSnapshots(localData, cloudData) {
     checks: mergeBench(localData.checks, cloudData.checks, 44),
     topics: mergeBench(localData.topics, cloudData.topics, 9),
     reviews,
+    dictation,
     voiceRate: cloudData.voiceRate || localData.voiceRate || 0.95,
     savedWords
   };

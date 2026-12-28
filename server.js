@@ -26,6 +26,7 @@ const ALLOWED_FILES = new Set([
   '/index.html',
   '/sw.js',
   '/cloud-sync.js',
+  '/dictation-bank.js',
   '/manifest.webmanifest',
   '/firebase-applet-config.json',
   '/icon-192.png',
@@ -38,6 +39,7 @@ const NO_CACHE_FILES = new Set([
   '/index.html',
   '/sw.js',
   '/cloud-sync.js',
+  '/dictation-bank.js',
   '/firebase-applet-config.json',
   '/manifest.webmanifest'
 ]);
